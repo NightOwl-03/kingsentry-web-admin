@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | King's Sentry Admin</title>
+  <meta name="description" content="Monthly and yearly scan reports for the King's Sentry durian orchard, downloadable as CSV.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDark: '#0d2319', emeraldMid: '#163a2b', leafGreen: '#235940',
+            leafMint: '#42b883', leafLight: '#d8f3dc', warningGold: '#d4a373',
+            alertRed: '#bc4749', cardBg: '#ffffff', softSlate: '#f4f7f5'
+          },
+          fontFamily: { sans: ['Inter','sans-serif'], display: ['Outfit','sans-serif'] },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(15,33,25,0.05),0 2px 6px -1px rgba(15,33,25,0.03)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body class="text-slate-800 antialiased flex min-h-screen selection:bg-leafGreen selection:text-white bg-[#f8fafc]">
+
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+  <aside id="sidebar" class="fixed lg:sticky top-0 inset-y-0 left-0 z-50 w-64 bg-[#142e1e] flex flex-col justify-between shrink-0 h-screen overflow-y-auto select-none transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0 border-r border-emerald-950/40 shadow-2xl lg:shadow-none">
+    <div>
+      <div class="px-6 pt-7 pb-6 flex items-center justify-between">
+        <a href="dashboard.html" class="text-xl font-display font-bold text-[#8dc572] tracking-tight no-underline">
+          King's Sentry Admin
+        </a>
+        <button id="closeSidebarMobileBtn" class="lg:hidden text-[#b0c7b3] hover:text-white p-1 rounded-lg hover:bg-white/10" aria-label="Close Navigation">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="space-y-0.5" aria-label="Main Navigation">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="photo-repository.html" class="nav-link">Photo Repository</a>
+        <a href="manage-treatments.html" class="nav-link">Manage Treatments</a>
+        <a href="reports.html" class="nav-link active" aria-current="page">Reports</a>
+        <a href="releases.html" class="nav-link">App Releases</a>
+        <a href="user-accounts.html" class="nav-link">User Accounts</a>
+      </nav>
+    </div>
+
+    <div class="p-6">
+      <button id="logoutBtn" class="text-sm font-medium text-[#e57373] hover:text-red-300 transition-colors flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-left">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen bg-[#f8fafc] overflow-y-auto">
+
+    <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between shadow-xs">
+      <div class="flex items-center space-x-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" aria-label="Open Navigation">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <div class="flex items-center space-x-2.5 pl-2 border-l border-slate-200">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-leafGreen to-emerald-900 flex items-center justify-center font-bold text-xs text-white shadow-xs">AD</div>
+          <div class="hidden sm:block text-left">
+            <div class="text-xs font-bold text-slate-800 leading-tight">Admin</div>
+            <div class="text-[10px] text-slate-500 font-semibold uppercase">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1500px] w-full mx-auto space-y-6">
+
+      <div class="bg-white p-6 rounded-3xl shadow-card border border-slate-200/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-display font-extrabold text-slate-900">Reports</h1>
+          <p class="mt-1 text-sm sm:text-base text-slate-500">Scan summaries by month or year. Download the results as a CSV file.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="downloadSummaryBtn" type="button" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Download Summary (CSV)</span>
+          </button>
+          <button id="downloadRecordsBtn" type="button" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Scan Records (CSV)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-card border border-slate-200/80 flex flex-wrap items-end gap-4">
+        <div>
+          <div class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Report type</div>
+          <div class="inline-flex bg-slate-100 rounded-xl p-1" role="group" aria-label="Report type">
+            <button id="modeMonthly" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all">Monthly</button>
+            <button id="modeYearly" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all">Yearly</button>
+          </div>
+        </div>
+
+        <div id="monthWrap">
+          <label for="monthSelect" class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Month</label>
+          <select id="monthSelect" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-leafGreen focus:outline-none"></select>
+        </div>
+
+        <div>
+          <label for="yearSelect" class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Year</label>
+          <select id="yearSelect" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-leafGreen focus:outline-none"></select>
+        </div>
+
+        <div>
+          <label for="orchardSelect" class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Orchard</label>
+          <select id="orchardSelect" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-leafGreen focus:outline-none">
+            <option value="ALL">All orchards</option>
+          </select>
+        </div>
+
+        <button id="reloadReportBtn" type="button" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-all active:scale-95 ml-auto">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <span>Reload data</span>
+        </button>
+      </div>
+
+      <div id="reportStatus" class="hidden text-sm rounded-2xl px-4 py-3"></div>
+
+      <div class="flex items-baseline justify-between">
+        <h2 id="reportTitle" class="font-display font-bold text-lg text-slate-900">Report</h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-400 font-bold uppercase">Total Scans</div>
+          <div id="kpiTotal" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-emerald-700 font-bold uppercase">Healthy</div>
+          <div id="kpiHealthy" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-amber-700 font-bold uppercase">Leaf Spot</div>
+          <div id="kpiSpot" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-alertRed font-bold uppercase">Leaf Blight</div>
+          <div id="kpiBlight" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm col-span-2 lg:col-span-1">
+          <div class="text-[11px] text-slate-400 font-bold uppercase">Avg. Confidence</div>
+          <div id="kpiConf" class="text-2xl font-extrabold text-slate-800 mt-1">-</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 overflow-hidden">
+        <div class="px-5 pt-5 pb-3">
+          <h3 id="periodHeading" class="font-display font-bold text-slate-900">Breakdown</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-[11px] tracking-wider border-y border-slate-100">
+              <tr>
+                <th id="periodColHead" class="py-3 px-4">Period</th>
+                <th class="py-3 px-4 text-right">Total</th>
+                <th class="py-3 px-4 text-right">Healthy</th>
+                <th class="py-3 px-4 text-right">Leaf Spot</th>
+                <th class="py-3 px-4 text-right">Leaf Blight</th>
+                <th class="py-3 px-4 text-right">Other</th>
+                <th class="py-3 px-4 text-right">Avg. Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="periodBody" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 overflow-hidden">
+        <div class="px-5 pt-5 pb-3">
+          <h3 class="font-display font-bold text-slate-900">By Orchard</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-[11px] tracking-wider border-y border-slate-100">
+              <tr>
+                <th class="py-3 px-4">Orchard</th>
+                <th class="py-3 px-4 text-right">Total</th>
+                <th class="py-3 px-4 text-right">Healthy</th>
+                <th class="py-3 px-4 text-right">Leaf Spot</th>
+                <th class="py-3 px-4 text-right">Leaf Blight</th>
+                <th class="py-3 px-4 text-right">Other</th>
+                <th class="py-3 px-4 text-right">Avg. Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="orchardBody" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 overflow-hidden">
+        <div class="px-5 pt-5 pb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-display font-bold text-slate-900">Scan Records</h3>
+          <p id="recordsNote" class="text-xs text-slate-500"></p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-[11px] tracking-wider border-y border-slate-100">
+              <tr>
+                <th class="py-3 px-4">Scan ID</th>
+                <th class="py-3 px-4">Date &amp; Time</th>
+                <th class="py-3 px-4">Orchard</th>
+                <th class="py-3 px-4">Disease</th>
+                <th class="py-3 px-4 text-right">Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <script src="js/shared-state.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

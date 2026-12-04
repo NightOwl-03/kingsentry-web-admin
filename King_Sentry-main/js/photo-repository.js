@@ -526,8 +526,7 @@ function renderUserScans() {
   const filtered = scans.filter(scan => {
     const matchSearch = !search ||
       scan.id.toLowerCase().includes(search) ||
-      scan.treeId.toLowerCase().includes(search) ||
-      scan.treeNumber.toLowerCase().includes(search);
+      String(scan.zone || '').toLowerCase().includes(search);
 
     const matchDisease = filterDisease === 'ALL' || scan.detectedClass === filterDisease;
     const matchRisk = filterRisk === 'ALL' || scan.riskLevel.toLowerCase() === filterRisk.toLowerCase();
@@ -585,10 +584,6 @@ function renderUserScans() {
             <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
             <span class="font-mono font-bold text-slate-900 text-sm tracking-tight">${scan.shortId}</span>
           </div>
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${riskBadgeClass}">
-            <i data-lucide="${riskIcon}" class="w-3 h-3 mr-1"></i>
-            Risk: ${scan.riskLevel}
-          </span>
         </div>
 
         <!-- Durian Leaf Photo Canvas Preview -->
@@ -640,11 +635,6 @@ function renderUserScans() {
               <span class="font-semibold text-slate-800 text-right truncate max-w-[190px]">${scan.zone}</span>
             </div>
 
-            <!-- Tree -->
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400 font-medium">Tree:</span>
-              <span class="font-semibold text-slate-800">${scan.treeNumber || scan.treeId}</span>
-            </div>
 
             <!-- Scanned Timestamp -->
             <div class="flex items-center justify-between">
@@ -698,7 +688,6 @@ function renderUserScans() {
         </td>
         <td class="py-3 px-4">
           <div class="font-bold text-slate-800 text-xs">${scan.zone}</div>
-          <div class="text-[11px] text-slate-400">${scan.treeId}</div>
         </td>
         <td class="py-3 px-4">
           <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold ${diseaseBadgeClass}">
@@ -756,7 +745,6 @@ function openScanDetailsModal(scanId) {
   document.getElementById('modalSubmitter').textContent = submitterName;
   document.getElementById('modalConfidence').textContent = `${foundScan.confidence.toFixed(1)}%`;
   document.getElementById('modalZone').textContent = foundScan.zone;
-  document.getElementById('modalTree').textContent = `${foundScan.treeId || foundScan.treeNumber} (${foundScan.cultivar || 'Durian'})`;
   document.getElementById('modalTimestamp').textContent = foundScan.timestampFull || foundScan.timestamp;
   document.getElementById('modalCoords').textContent = `[x:${foundScan.bbox.x}, y:${foundScan.bbox.y}, w:${foundScan.bbox.w}, h:${foundScan.bbox.h}]`;
   document.getElementById('modalRemedyRecommendation').textContent = foundScan.advisory || foundScan.notes || 'No treatment recommendation is available for this diagnosis yet.';

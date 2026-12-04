@@ -1,23 +1,44 @@
 /* =============================================================================
    KINGSENTRY — MANAGE TREATMENTS PAGE CSS
-   Styles specific to manage-treatments.html
    ============================================================================= */
 
-/* --------------------------------------------------------------------------- */
-/* Treatment Filter Pill Buttons                                                  */
-/* --------------------------------------------------------------------------- */
 .treatment-filter-btn {
   transition: all 0.15s ease;
   white-space: nowrap;
 }
 
-/* --------------------------------------------------------------------------- */
-/* Remedy Cards                                                                   */
-/* --------------------------------------------------------------------------- */
-#remediesContainer > div {
+#remediesContainer > .remedy-card {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
-#remediesContainer > div:hover {
+#remediesContainer > .remedy-card:hover {
   box-shadow: 0 8px 24px -4px rgba(15, 33, 25, 0.08);
 }
+
+.remedy-card .remedy-text {
+  white-space: pre-line;      /* keep line breaks the admin typed */
+  overflow-wrap: anywhere;
+}
+
+.remedy-card .card-action {
+  opacity: 0.55;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.remedy-card:hover .card-action,
+.remedy-card .card-action:focus-visible {
+  opacity: 1;
+}
+
+#remedyModal:not(.hidden) > div {
+  animation: modalIn 0.18s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #remedyModal:not(.hidden) > div { animation: none; }
+}
+
+.content-tab { transition: color 0.15s ease, border-color 0.15s ease; }
+#diseaseModal:not(.hidden) > div { animation: modalIn 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) { #diseaseModal:not(.hidden) > div { animation: none; } }

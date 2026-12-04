@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+  <link rel="icon" type="image/png" href="assets/logo_white_circle.png"> 
+
   <script>
     tailwind.config = {
       theme: {
@@ -152,11 +154,19 @@
         </button>
 
         <button data-tab="tab-scanner" class="nav-tab-btn w-full flex items-center px-6 py-3.5 font-medium text-sm transition-colors text-[#b0c7b3] hover:text-white hover:bg-white/5 bg-transparent text-left">
-          <span class="sidebar-text">Photo Repository</span>
+          <span class="sidebar-text">Scan Records</span>
         </button>
 
         <button data-tab="tab-treatment" class="nav-tab-btn w-full flex items-center px-6 py-3.5 font-medium text-sm transition-colors text-[#b0c7b3] hover:text-white hover:bg-white/5 bg-transparent text-left">
           <span class="sidebar-text">Manage Treatments</span>
+        </button>
+
+        <button data-tab="tab-app-releases" class="nav-tab-btn w-full flex items-center px-6 py-3.5 font-medium text-sm transition-colors text-[#b0c7b3] hover:text-white hover:bg-white/5 bg-transparent text-left">
+          <span class="sidebar-text">App Releases</span>
+        </button>
+        
+        <button data-tab="tab-reports" class="nav-tab-btn w-full flex items-center px-6 py-3.5 font-medium text-sm transition-colors text-[#b0c7b3] hover:text-white hover:bg-white/5 bg-transparent text-left">
+          <span class="sidebar-text">Reports</span>
         </button>
 
         <button data-tab="tab-users" class="nav-tab-btn w-full flex items-center px-6 py-3.5 font-medium text-sm transition-colors text-[#b0c7b3] hover:text-white hover:bg-white/5 bg-transparent text-left">
@@ -169,6 +179,7 @@
 
     <div class="p-6">
       <button id="logoutBtn" class="text-sm font-medium text-[#e57373] hover:text-red-300 transition-colors flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-left">
+         <i data-lucide="log-out" class="w-4 h-4"></i>
         <span class="sidebar-text">Logout</span>
       </button>
     </div>
@@ -183,11 +194,6 @@
         <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" aria-label="Open Navigation">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <div class="flex items-center text-xs text-slate-600 font-medium space-x-2">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-warningGold shrink-0"></i>
-          <span class="truncate font-semibold text-slate-800">Barangay Sinoron, Santa Cruz</span>
-          <span class="hidden md:inline text-[11px] text-slate-500 font-medium">Davao del Sur</span>
-        </div>
       </div>
 
       <div class="flex items-center space-x-2 sm:space-x-3">
@@ -198,17 +204,12 @@
           <span id="hoverModeStatus" class="font-bold text-leafGreen">ON</span>
         </button>
 
-        <button id="quickSimulateBtn" class="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-xs font-semibold text-white shadow-xs transition-all active:scale-95">
-          <i data-lucide="scan-line" class="w-4 h-4 text-leafMint"></i>
-          <span class="hidden xs:inline">Simulate Scan</span>
-        </button>
-
         <div class="hidden xl:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs text-emerald-800">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-leafMint opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-leafGreen"></span>
           </span>
-          <span class="font-medium">Sinoron Edge Node</span>
+          <span class="font-semibold">Live Feed Active</span>
         </div>
 
         <div class="flex items-center space-x-2.5 pl-2 border-l border-slate-200">

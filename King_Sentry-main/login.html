@@ -6,6 +6,8 @@
   <title>Sign In | King's Sentry Durian Orchard AI System</title>
   <meta name="description" content="Secure access to the King's Sentry AI-driven YOLO26 Durian Leaf Disease Detection and Orchard Management System in Davao del Sur.">
 
+  <link rel="icon" type="image/png" href="assets/logo_white_circle.png">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,37 +63,24 @@
 
         <div class="left-top-brand">
           <div class="brand-icon-sm">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v3"/>
-              <path d="M12 5c-4.5 0-8 3.5-8 8.5 0 4 3 6.5 8 6.5s8-2.5 8-6.5C20 8.5 16.5 5 12 5z"/>
-              <path d="M7 10l2 2"/>
-              <path d="M17 10l-2 2"/>
-              <path d="M12 10v6"/>
-              <path d="M9 15l3 3 3-3"/>
-              <path d="M5 14l2-1"/>
-              <path d="M19 14l-2-1"/>
-            </svg>
+            <img src="assets/logo.png" alt="King’s Sentry logo" width="40" height="40">
           </div>
           <div class="brand-text-sm">
-            <span class="brand-name-sm">King's Sentry Access</span>
-            <span class="brand-sub-sm">Sinoron Durian Orchard Sentinel Station</span>
+            <span class="brand-name-sm">King's Sentry Monitoring</span>
+            <span class="brand-sub-sm">Durian Orchard Admin Station</span>
           </div>
         </div>
 
         <div class="left-hero">
           <div class="hero-badge">
             <i data-lucide="leaf" class="badge-icon"></i>
-            <span>Smart Monitoring &bull; Healthy Trees &bull; Better Harvests</span>
+            <span>Monitor &bull; Healthy Trees &bull; Harvests</span>
           </div>
 
           <h1 class="hero-headline">
             <span class="headline-white">Guarding Every Leaf.</span>
             <span class="headline-gold">Harvesting Pure Gold.</span>
           </h1>
-
-          <p class="hero-description">
-            Real-time YOLO26 canopy disease intelligence detecting Leaf Spot and Leaf Blight across high-yield durian blocks with millisecond edge precision.
-          </p>
         </div>
 
         <div class="left-bottom-spacer"></div>
@@ -121,17 +110,8 @@
       <div class="login-form-wrapper">
 
         <div class="login-logo">
-          <div class="login-logo-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v3"/>
-              <path d="M12 5c-4.5 0-8 3.5-8 8.5 0 4 3 6.5 8 6.5s8-2.5 8-6.5C20 8.5 16.5 5 12 5z"/>
-              <path d="M7 10l2 2"/>
-              <path d="M17 10l-2 2"/>
-              <path d="M12 10v6"/>
-              <path d="M9 15l3 3 3-3"/>
-              <path d="M5 14l2-1"/>
-              <path d="M19 14l-2-1"/>
-            </svg>
+          <div class="login-logo-icon">
+            <img src="assets/logo.png" alt="King’s Sentry logo" width="92" height="92">
           </div>
         </div>
 
@@ -151,7 +131,7 @@
                 type="email"
                 id="emailInput"
                 name="email"
-                value="aris.evans@kingsentry.ph"
+                value="admin@gmail.com"
                 placeholder="Email"
                 autocomplete="username"
                 class="login-input"
@@ -169,7 +149,6 @@
                 type="password"
                 id="passwordInput"
                 name="password"
-                value="Password2026!"
                 placeholder="Password"
                 autocomplete="current-password"
                 class="login-input login-input--password"
@@ -204,13 +183,13 @@
               <span class="remember-indicator" aria-hidden="true">
                 <i data-lucide="check" class="check-icon"></i>
               </span>
-              <span class="remember-text">Remember this terminal device</span>
+              <span class="remember-text">Remember me</span>
             </label>
           </div>
 
           <button type="submit" id="submitBtn" class="btn-signin">
             <i id="submitSpinner" data-lucide="loader-2" class="btn-spinner hidden" aria-hidden="true"></i>
-            <span id="submitBtnText">Sign In to Orchard Station</span>
+            <span id="submitBtnText">Sign In</span>
             <i data-lucide="arrow-right" class="btn-arrow" aria-hidden="true"></i>
           </button>
 
@@ -218,8 +197,7 @@
 
         <div class="login-divider" aria-hidden="true">
           <span class="divider-line"></span>
-          <span class="divider-text">or</span>
-          <span class="divider-line"></span>
+  
         </div>
 
       </div>
@@ -239,7 +217,7 @@
         </button>
       </div>
       <p class="modal-body-text">
-        Enter your registered King's Sentry staff email address to generate an emergency reset credential via the Sinoron Orchard IT Dispatch.
+        Enter your registered admin email and we will send you a password reset link.
       </p>
       <div id="resetSuccessAlert" class="reset-success-alert hidden"></div>
       <div class="modal-field">

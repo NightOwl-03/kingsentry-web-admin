@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Releases | King's Sentry Admin</title>
+  <meta name="description" content="2026 Season Formulary — standardized fungicide protocols, bio-control rotation, and application guidelines for Barangay Sinoron durian orchard.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="assets/logo_white_circle.png">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDark: '#0d2319', emeraldMid: '#163a2b', leafGreen: '#235940',
+            leafMint: '#42b883', leafLight: '#d8f3dc', warningGold: '#d4a373',
+            alertRed: '#bc4749', cardBg: '#ffffff', softSlate: '#f4f7f5'
+          },
+          fontFamily: { sans: ['Inter','sans-serif'], display: ['Outfit','sans-serif'] },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(15,33,25,0.05),0 2px 6px -1px rgba(15,33,25,0.03)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/global.css">
+  
+</head>
+<body class="text-slate-800 antialiased flex min-h-screen selection:bg-leafGreen selection:text-white bg-[#f8fafc]">
+
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+  <aside id="sidebar" class="fixed lg:sticky top-0 inset-y-0 left-0 z-50 w-64 bg-[#142e1e] flex flex-col justify-between shrink-0 h-screen overflow-y-auto select-none transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0 border-r border-emerald-950/40 shadow-2xl lg:shadow-none">
+    <div>
+      <div class="px-6 pt-7 pb-6 flex items-center justify-between">
+        <a href="dashboard.html" class="text-xl font-display font-bold text-[#8dc572] tracking-tight no-underline">
+          King's Sentry Admin
+        </a>
+        <button id="closeSidebarMobileBtn" class="lg:hidden text-[#b0c7b3] hover:text-white p-1 rounded-lg hover:bg-white/10" aria-label="Close Navigation">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="space-y-0.5" aria-label="Main Navigation">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="photo-repository.html" class="nav-link">Scan Records</a>
+        <a href="manage-treatments.html" class="nav-link">Manage Treatments</a>
+        <a href="releases.html" class="nav-link active" aria-current="page">App Releases</a>
+        <a href="reports.html" class="nav-link">Reports</a>
+        <a href="user-accounts.html" class="nav-link">User Accounts</a>
+      </nav>
+    </div>
+
+    <div class="p-6">
+      <button id="logoutBtn" class="text-sm font-medium text-[#e57373] hover:text-red-300 transition-colors flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-left">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen bg-[#f8fafc] overflow-y-auto">
+
+    <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between shadow-xs">
+      <div class="flex items-center space-x-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" aria-label="Open Navigation">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <div class="flex items-center space-x-2.5 pl-2 border-l border-slate-200">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-leafGreen to-emerald-900 flex items-center justify-center font-bold text-xs text-white shadow-xs">AD</div>
+          <div class="hidden sm:block text-left">
+            <div class="text-xs font-bold text-slate-800 leading-tight">Admin</div>
+            <div class="text-[10px] text-slate-500 font-semibold uppercase">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1500px] w-full mx-auto space-y-8">
+
+      <div class="bg-white p-6 rounded-3xl shadow-card border border-slate-200/80">
+        <h1 class="text-xl sm:text-2xl font-display font-extrabold text-slate-900">App Releases</h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Send a new detection model to every phone without reinstalling, and announce new app versions.</p>
+      </div>
+
+      <section class="space-y-4" aria-labelledby="modelsHeading">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="modelsHeading" class="font-display font-bold text-lg text-slate-900">Detection model (YOLO)</h2>
+            <p id="activeModelLine" class="text-xs text-slate-500 mt-0.5">Loading...</p>
+          </div>
+          <button id="deactivateModelsBtn" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold hidden">Use bundled model</button>
+        </div>
+
+        <form id="modelForm" class="bg-white rounded-2xl border border-slate-200 p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="modelFile">Model file (.tflite) *</label>
+            <input id="modelFile" type="file" accept=".tflite" required class="w-full text-sm file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-[#235940] file:font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="modelVersionName">Version name *</label>
+            <input id="modelVersionName" type="text" required placeholder="e.g. yolo26n retrain Nov 2026" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="modelLabels">Class names, in model order</label>
+            <input id="modelLabels" type="text" placeholder="Healthy Leaf, Durian Leaf Spot, Durian Leaf Blight" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5" for="modelInputSize">Input size</label>
+              <input id="modelInputSize" type="number" value="640" min="32" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5" for="modelMinApp">Needs app version code &ge;</label>
+              <input id="modelMinApp" type="number" value="1" min="1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+            </div>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="modelNotes">Notes</label>
+            <input id="modelNotes" type="text" placeholder="What changed in this model" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+          <div class="md:col-span-2 flex items-center justify-between gap-3">
+            <p class="text-[11px] text-slate-500">Uploading does not roll it out. Press Activate on the list below when you are ready.</p>
+            <button id="uploadModelBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-white font-bold shadow disabled:opacity-60 disabled:cursor-not-allowed">Upload model</button>
+          </div>
+        </form>
+
+        <div id="modelsList" class="grid grid-cols-1 gap-3"></div>
+      </section>
+
+      <section class="space-y-4" aria-labelledby="appsHeading">
+        <div>
+          <h2 id="appsHeading" class="font-display font-bold text-lg text-slate-900">App versions</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Phones that are behind will see an update prompt. UI, logo and new features need a new APK; they cannot be changed from here.</p>
+        </div>
+
+        <form id="appForm" class="bg-white rounded-2xl border border-slate-200 p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="appVersionName">Version name *</label>
+            <input id="appVersionName" type="text" required placeholder="e.g. 1.1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="appVersionCode">Version code * (same as build.gradle)</label>
+            <input id="appVersionCode" type="number" required min="1" placeholder="2" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="appApkFile">APK file</label>
+            <input id="appApkFile" type="file" accept=".apk" class="w-full text-sm file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-[#235940] file:font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="appLink">...or download / Play Store link</label>
+            <input id="appLink" type="url" placeholder="https://" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="appNotes">What's new</label>
+            <input id="appNotes" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+          <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-5">
+              <label class="flex items-center gap-2"><input id="appForce" type="checkbox" class="rounded"> Mandatory update</label>
+              <label class="flex items-center gap-2"><input id="appPublish" type="checkbox" checked class="rounded"> Publish now</label>
+            </div>
+            <button id="saveAppBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-white font-bold shadow disabled:opacity-60 disabled:cursor-not-allowed">Save app version</button>
+          </div>
+        </form>
+
+        <div id="appsList" class="grid grid-cols-1 gap-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <script src="js/shared-state.js"></script>
+  <script src="js/releases.js"></script>
+</body>
+</html>

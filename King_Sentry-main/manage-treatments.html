@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+  <link rel="icon" type="image/png" href="assets/logo_white_circle.png">
+
   <script>
     tailwind.config = {
       theme: {
@@ -50,14 +52,17 @@
 
       <nav class="space-y-0.5" aria-label="Main Navigation">
         <a href="dashboard.html" class="nav-link">Dashboard</a>
-        <a href="photo-repository.html" class="nav-link">Photo Repository</a>
+        <a href="photo-repository.html" class="nav-link">Scan Records</a>
         <a href="manage-treatments.html" class="nav-link active" aria-current="page">Manage Treatments</a>
+        <a href="releases.html" class="nav-link">App Releases</a>
+        <a href="reports.html" class="nav-link">Reports</a>
         <a href="user-accounts.html" class="nav-link">User Accounts</a>
       </nav>
     </div>
 
     <div class="p-6">
       <button id="logoutBtn" class="text-sm font-medium text-[#e57373] hover:text-red-300 transition-colors flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-left">
+         <i data-lucide="log-out" class="w-4 h-4"></i>
         Logout
       </button>
     </div>
@@ -70,25 +75,13 @@
         <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" aria-label="Open Navigation">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <div class="flex items-center text-xs text-slate-600 font-medium space-x-2">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-warningGold shrink-0"></i>
-          <span class="truncate font-semibold text-slate-800">Barangay Sinoron, Santa Cruz</span>
-          <span class="hidden md:inline text-[11px] text-slate-500 font-medium">Davao del Sur</span>
-        </div>
       </div>
       <div class="flex items-center space-x-2 sm:space-x-3">
-        <div class="hidden xl:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs text-emerald-800">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-leafMint opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-leafGreen"></span>
-          </span>
-          <span class="font-medium">Sinoron Edge Node</span>
-        </div>
         <div class="flex items-center space-x-2.5 pl-2 border-l border-slate-200">
-          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-leafGreen to-emerald-900 flex items-center justify-center font-bold text-xs text-white shadow-xs">AT</div>
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-leafGreen to-emerald-900 flex items-center justify-center font-bold text-xs text-white shadow-xs">AD</div>
           <div class="hidden sm:block text-left">
-            <div class="text-xs font-bold text-slate-800 leading-tight">Dr. Aris Evans</div>
-            <div class="text-[10px] text-slate-500 font-semibold uppercase">Chief Agronomist</div>
+            <div class="text-xs font-bold text-slate-800 leading-tight">Admin</div>
+            <div class="text-[10px] text-slate-500 font-semibold uppercase">Administrator</div>
           </div>
         </div>
       </div>
@@ -108,67 +101,137 @@
         </div>
         <button id="openAddRemedyBtn" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition-all active:scale-95">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>Add / Edit Remedy</span>
+          <span>Add treatment</span>
         </button>
       </div>
 
+      <div class="flex items-center space-x-1 border-b border-slate-200" role="tablist" aria-label="Content type">
+        <button id="tabTreatments" role="tab" aria-selected="true" class="content-tab px-4 py-2.5 text-sm font-bold border-b-2 border-leafGreen text-leafGreen -mb-px">Treatments</button>
+        <button id="tabDiseases" role="tab" aria-selected="false" class="content-tab px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 -mb-px">Disease information</button>
+      </div>
+
+      <div id="treatmentsView" class="space-y-6">
       <div class="flex items-center space-x-2 overflow-x-auto pb-1">
         <button class="treatment-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#1b4332] text-white shadow-sm" data-filter="ALL">
-          All Protocols (<span id="countAllRemedies">0</span>)
+          All (<span id="countAllRemedies">0</span>)
         </button>
         <button class="treatment-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200" data-filter="Leaf Spot">
-          Leaf Spot Protocols (<span id="countSpotRemedies">0</span>)
+          Leaf Spot (<span id="countSpotRemedies">0</span>)
         </button>
         <button class="treatment-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200" data-filter="Leaf Blight">
-          Leaf Blight Outbreaks (<span id="countBlightRemedies">0</span>)
+          Leaf Blight (<span id="countBlightRemedies">0</span>)
+        </button>
+        <button class="treatment-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200" data-filter="Healthy">
+          Healthy (<span id="countHealthyRemedies">0</span>)
         </button>
       </div>
 
       <div id="remediesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
       </div>
+      </div>
+
+      <div id="diseasesView" class="hidden space-y-4">
+        <p class="text-xs sm:text-sm text-slate-500">
+          This is the disease information shown in the app's Disease Library. Edits reach farmers' phones on their next sync.
+        </p>
+        <div id="diseasesContainer" class="grid grid-cols-1 gap-6"></div>
+      </div>
 
     </main>
   </div>
 
-  <div id="remedyModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+  <div id="remedyModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="remedyModalTitle">
     <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-lg w-full overflow-hidden">
       <div class="px-6 py-4 bg-[#0d2319] text-white flex items-center justify-between border-b border-emerald-900/60">
         <div class="flex items-center space-x-2">
           <i data-lucide="flask-conical" class="w-5 h-5 text-leafMint"></i>
-          <h2 class="font-display font-bold text-base sm:text-lg text-white">Add Treatment Protocol</h2>
+          <h2 id="remedyModalTitle" class="font-display font-bold text-base sm:text-lg text-white">Add treatment</h2>
         </div>
-        <button id="closeRemedyModal" class="p-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 hover:text-white transition-colors" aria-label="Close modal">
+        <button id="closeRemedyModal" type="button" class="p-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 hover:text-white transition-colors" aria-label="Close modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <form id="remedyForm" class="p-6 space-y-4 text-xs sm:text-sm">
+        <input type="hidden" id="remedyId" value="">
+
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="remedyTargetDisease">Target Disease Class *</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" for="remedyTargetDisease">Disease *</label>
           <select id="remedyTargetDisease" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none">
-            <option value="Leaf Spot">Leaf Spot (Warning Gold — Cercospora/Algal)</option>
-            <option value="Leaf Blight">Leaf Blight (Alert Red — Phytophthora/Rhizoctonia)</option>
+            <option value="Leaf Spot">Leaf Spot</option>
+            <option value="Leaf Blight">Leaf Blight</option>
+            <option value="Healthy">Healthy (prevention)</option>
           </select>
         </div>
+
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="remedyName">Fungicide / Remedy Trade Name *</label>
-          <input type="text" id="remedyName" required placeholder="e.g. Copper Oxychloride 50 WP or Ridomil Gold" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" for="remedyAction">Treatment recommendation *</label>
+          <textarea id="remedyAction" required rows="5" placeholder="e.g. Copper Oxychloride 50 WP: mix 30 g per 16 L of water, spray every 7 days." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none"></textarea>
+          <p class="text-[11px] text-slate-500 mt-1">This exact text is what farmers see in the app's disease dictionary.</p>
         </div>
+
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="remedyActiveIngredient">Active Ingredient &amp; Mode of Action</label>
-          <input type="text" id="remedyActiveIngredient" placeholder="e.g. 50% Copper Hydroxide (FRAC M01 Protective)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" for="remedyExpertRef">Source name</label>
+          <input type="text" id="remedyExpertRef" placeholder="e.g. DA-BPI Durian Guide" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none">
         </div>
+
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="remedyYear">Active Effective Year *</label>
-          <input type="number" id="remedyYear" required value="2026" min="2024" max="2035" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" for="remedyArticleUrl">Source link</label>
+          <input type="url" id="remedyArticleUrl" placeholder="https://" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none">
         </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" for="remedyGuidelines">Application Guidelines &amp; Dosage *</label>
-          <textarea id="remedyGuidelines" required rows="3" placeholder="Specify dilution rate, foliar misting interval, and pre-harvest interval..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none"></textarea>
-        </div>
+
         <div class="pt-3 flex items-center justify-end space-x-3 border-t border-slate-100">
           <button type="button" id="cancelRemedyBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-semibold transition-colors">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-white font-bold transition-colors shadow">Save Protocol to Formulary</button>
+          <button type="submit" id="saveRemedyBtn" class="px-5 py-2.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-white font-bold transition-colors shadow disabled:opacity-60 disabled:cursor-not-allowed">Save treatment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="diseaseModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="diseaseModalTitle">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-2xl w-full overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-[#0d2319] text-white flex items-center justify-between border-b border-emerald-900/60">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="book-open" class="w-5 h-5 text-leafMint"></i>
+          <h2 id="diseaseModalTitle" class="font-display font-bold text-base sm:text-lg text-white">Edit disease information</h2>
+        </div>
+        <button id="closeDiseaseModal" type="button" class="p-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 hover:text-white transition-colors" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="diseaseForm" class="p-6 space-y-4 text-xs sm:text-sm">
+        <input type="hidden" id="diseaseId" value="">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" for="diseaseDescription">Description</label>
+          <textarea id="diseaseDescription" rows="4" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" for="diseaseSymptoms">Symptoms</label>
+          <textarea id="diseaseSymptoms" rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" for="diseaseCauses">Possible causes</label>
+          <textarea id="diseaseCauses" rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5" for="diseasePrevention">Prevention tips</label>
+          <textarea id="diseasePrevention" rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none"></textarea>
+          <p class="text-[11px] text-slate-500 mt-1">For Symptoms, Causes and Prevention: separate items with a semicolon (;). Each item becomes one bullet in the app. Avoid periods inside an item, because the app also splits on them.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="diseaseRefName">Reference name</label>
+            <input type="text" id="diseaseRefName" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5" for="diseaseRefUrl">Reference link</label>
+            <input type="url" id="diseaseRefUrl" placeholder="https://" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-leafGreen focus:outline-none">
+          </div>
+        </div>
+        <div class="pt-3 flex items-center justify-end space-x-3 border-t border-slate-100">
+          <button type="button" id="cancelDiseaseBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-semibold transition-colors">Cancel</button>
+          <button type="submit" id="saveDiseaseBtn" class="px-5 py-2.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-white font-bold transition-colors shadow disabled:opacity-60 disabled:cursor-not-allowed">Save changes</button>
         </div>
       </form>
     </div>
@@ -178,5 +241,6 @@
 
   <script src="js/shared-state.js"></script>
   <script src="js/manage-treatments.js"></script>
+  <script src="js/manage-diseases.js"></script>
 </body>
 </html>

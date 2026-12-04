@@ -1,4 +1,3 @@
-
 const PRESET_ACCOUNTS = {
   admin: {
     email: 'aris.evans@kingsentry.ph',
@@ -132,7 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('kingsentry_current_user', JSON.stringify({
             email: data.user.email,
             role: data.profile.role,
-            username: data.profile.username
+            username: data.profile.username,
+            access_token: data.access_token
         }));
 
         if (rememberCheckbox && rememberCheckbox.checked) {
@@ -167,15 +167,42 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (resetPassSubmitBtn && resetEmailInput) {
-    resetPassSubmitBtn.addEventListener('click', () => {
-      const email = resetEmailInput.value.trim() || 'operator@kingsentry.ph';
-      if (resetSuccessAlert) {
+    resetPassSubmitBtn.addEventListener('click', async () => {
+      const email = resetEmailInput.value.trim();
+      const showAlert = (msg, isError) => {
+        if (!resetSuccessAlert) return;
         resetSuccessAlert.classList.remove('hidden');
-        resetSuccessAlert.textContent = `Password reset simulated for ${email}. Default demo password remains: Password2026!`;
+        resetSuccessAlert.textContent = msg;
+        resetSuccessAlert.style.color = isError ? '#bc4749' : '';
+      };
+
+      if (!email) {
+        showAlert('Palihug butangi ang imong email.', true);
+        return;
       }
-      setTimeout(() => {
-        if (forgotModal) forgotModal.classList.add('hidden');
-      }, 1800);
+
+      resetPassSubmitBtn.disabled = true;
+      resetPassSubmitBtn.textContent = 'Sending...';
+
+      try {
+        const response = await fetch('http://localhost:3000/api/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Failed to send reset link.');
+
+        showAlert('Reset link sent! Check your email (including spam), then click the link.', false);
+        setTimeout(() => {
+          if (forgotModal) forgotModal.classList.add('hidden');
+        }, 3500);
+      } catch (error) {
+        showAlert(error.message, true);
+      } finally {
+        resetPassSubmitBtn.disabled = false;
+        resetPassSubmitBtn.textContent = 'Send Reset Link';
+      }
     });
   }
 

@@ -114,22 +114,23 @@ body.login-body {
 
 .brand-icon-sm {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  /* Solid dark green matching the right-panel logo icon */
-  background: #1a4731;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #ffffff;
   border: 1.5px solid rgba(229, 169, 59, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 4px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
-.brand-icon-sm svg {
-  width: 20px;
-  height: 20px;
-  stroke: #e5a93b;
+.brand-icon-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-text-sm {
@@ -295,26 +296,23 @@ body.login-body {
 }
 
 .login-logo-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: 15px;
-  background: #1a4731;
+  height: 92px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 18px rgba(26, 71, 49, 0.32);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  filter: drop-shadow(0 6px 14px rgba(26, 71, 49, 0.22));
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .login-logo-icon:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(26, 71, 49, 0.42);
+  filter: drop-shadow(0 10px 20px rgba(26, 71, 49, 0.32));
 }
 
-.login-logo-icon svg {
-  width: 27px;
-  height: 27px;
-  stroke: #e5a93b;
+.login-logo-icon img {
+  height: 100%;
+  width: auto;
+  display: block;
 }
 
 /* ---- Welcome heading ---- */

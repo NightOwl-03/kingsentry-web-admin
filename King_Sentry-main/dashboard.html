@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+  <link rel="icon" type="image/png" href="assets/logo_white_circle.png">
+
   <script>
     tailwind.config = {
       theme: {
@@ -52,14 +54,17 @@
 
       <nav class="space-y-0.5" aria-label="Main Navigation">
         <a href="dashboard.html" id="nav-dashboard" class="nav-link active" aria-current="page">Dashboard</a>
-        <a href="photo-repository.html" id="nav-scanner" class="nav-link">Photo Repository</a>
+        <a href="photo-repository.html" id="nav-scanner" class="nav-link">Scan Records</a>
         <a href="manage-treatments.html" id="nav-treatment" class="nav-link">Manage Treatments</a>
+        <a href="releases.html" class="nav-link">App Updates</a>
+        <a href="reports.html" class="nav-link">Reports</a>
         <a href="user-accounts.html" id="nav-users" class="nav-link">User Accounts</a>
       </nav>
     </div>
 
     <div class="p-6">
       <button id="logoutBtn" class="text-sm font-medium text-[#e57373] hover:text-red-300 transition-colors flex items-center gap-2 cursor-pointer bg-transparent border-0 p-0 text-left">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
         Logout
       </button>
     </div>
@@ -72,38 +77,14 @@
         <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" aria-label="Open Navigation">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
-        <div class="flex items-center text-xs text-slate-600 font-medium space-x-2">
-          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-warningGold shrink-0"></i>
-          <span class="truncate font-semibold text-slate-800">Barangay Sinoron, Santa Cruz</span>
-          <span class="hidden md:inline text-[11px] text-slate-500 font-medium">Davao del Sur</span>
-        </div>
       </div>
 
       <div class="flex items-center space-x-2 sm:space-x-3">
-        <button id="toggleHoverModeBtn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition-all" title="Toggle hover-to-show dashboard behavior">
-          <i data-lucide="mouse-pointer" class="w-3.5 h-3.5 text-leafGreen"></i>
-          <span class="hidden sm:inline">Hover-to-Show:</span>
-          <span id="hoverModeStatus" class="font-bold text-leafGreen">ON</span>
-        </button>
-
-        <button id="quickSimulateBtn" class="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-leafGreen hover:bg-emerald-700 text-xs font-semibold text-white shadow-xs transition-all active:scale-95">
-          <i data-lucide="scan-line" class="w-4 h-4 text-leafMint"></i>
-          <span class="hidden xs:inline">Simulate Scan</span>
-        </button>
-
-        <div class="hidden xl:flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs text-emerald-800">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-leafMint opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-leafGreen"></span>
-          </span>
-          <span class="font-medium">Sinoron Edge Node</span>
-        </div>
-
         <div class="flex items-center space-x-2.5 pl-2 border-l border-slate-200">
-          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-leafGreen to-emerald-900 flex items-center justify-center font-bold text-xs text-white shadow-xs">AT</div>
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-leafGreen to-emerald-900 flex items-center justify-center font-bold text-xs text-white shadow-xs">AD</div>
           <div class="hidden sm:block text-left">
-            <div class="text-xs font-bold text-slate-800 leading-tight">Dr. Aris Evans</div>
-            <div class="text-[10px] text-slate-500 font-semibold uppercase">Chief Agronomist</div>
+            <div class="text-xs font-bold text-slate-800 leading-tight">Admin</div>
+            <div class="text-[10px] text-slate-500 font-semibold uppercase">Administrator</div>
           </div>
         </div>
       </div>
@@ -113,36 +94,6 @@
 
       <section class="space-y-6">
 
-        <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-xl sm:text-2xl font-display font-extrabold text-slate-900">Mobile Scans Dashboard</h1>
-              <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Interactive Modules</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Each dashboard is separated below. <span class="text-leafGreen font-semibold">Hover over collapsed panels to quickly preview or click to pin open/close.</span>
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-2xl border border-slate-200 text-xs">
-              <button class="dash-isolate-btn active px-3 py-1.5 rounded-xl font-bold transition-all bg-white text-emerald-950 shadow-sm" data-target="all">All Dashboards</button>
-              <button class="dash-isolate-btn px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition-all" data-target="panel-kpi">KPIs</button>
-              <button class="dash-isolate-btn px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition-all" data-target="panel-diagnostics">Diagnostics</button>
-              <button class="dash-isolate-btn px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition-all" data-target="panel-zonal">Zonal Trends</button>
-              <button class="dash-isolate-btn px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition-all" data-target="panel-livefeed">Live Feed</button>
-            </div>
-            <div class="flex items-center space-x-1">
-              <button id="btnExpandAllDashboards" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" title="Expand All">
-                <i data-lucide="chevrons-down" class="w-4 h-4"></i>
-              </button>
-              <button id="btnCollapseAllDashboards" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" title="Collapse All">
-                <i data-lucide="chevrons-up" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-
         <div id="panel-kpi" class="dashboard-panel is-expanded bg-white rounded-3xl shadow-card border border-slate-200/80 transition-all hover:border-emerald-700/40">
           <div class="dashboard-panel-header px-6 py-4 flex items-center justify-between cursor-pointer border-b border-slate-100 select-none bg-gradient-to-r from-slate-50/50 to-white rounded-t-3xl" onclick="togglePanel('panel-kpi')">
             <div class="flex items-center space-x-3">
@@ -151,14 +102,12 @@
               </div>
               <div>
                 <div class="flex items-center space-x-2">
-                  <h2 class="font-display font-bold text-base text-slate-900">Dashboard 1: Executive KPI</h2>
-                  <span class="hover-indicator text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">Hovering Preview</span>
+                  <h2 class="font-display font-bold text-base text-slate-900">Detection Overview</h2>
                 </div>
-                <p class="text-xs text-slate-400">Aggregated detection volumes and Sinoron microclimate telemetry</p>
+                <p class="text-xs text-slate-400">Summary of leaf disease detections</p>
               </div>
             </div>
             <div class="flex items-center space-x-3">
-              <span class="text-xs font-semibold text-slate-400 hidden sm:inline">Click to Pin / Toggle</span>
               <button class="panel-toggle-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center" aria-label="Toggle Panel">
                 <i data-lucide="chevron-up" class="w-4 h-4"></i>
               </button>
@@ -246,14 +195,12 @@
               </div>
               <div>
                 <div class="flex items-center space-x-2">
-                  <h2 class="font-display font-bold text-base text-slate-900">Dashboard 2: Canopy Pathology &amp; Diagnosis Distribution</h2>
-                  <span class="hover-indicator text-[11px] bg-teal-100 text-teal-800 font-bold px-2 py-0.5 rounded-full">Hovering Preview</span>
+                  <h2 class="font-display font-bold text-base text-slate-900">Canopy &amp; Diagnosis Distribution</h2>
                 </div>
                 <p class="text-xs text-slate-400">Class balance ratio between Healthy, Leaf Spot, and Leaf Blight</p>
               </div>
             </div>
             <div class="flex items-center space-x-3">
-              <span class="text-xs font-semibold text-slate-400 hidden sm:inline">Click to Pin / Toggle</span>
               <button class="panel-toggle-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center" aria-label="Toggle Panel">
                 <i data-lucide="chevron-up" class="w-4 h-4"></i>
               </button>
@@ -301,50 +248,8 @@
                   </div>
                 </div>
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                  <div class="font-bold text-slate-800 mb-1 flex items-center">
-                    <i data-lucide="microscope" class="w-4 h-4 mr-1.5 text-leafGreen"></i>
-                    Diagnostic Interpretation:
-                  </div>
-                  <p>Leaf Spot remains manageable across slopes, but Leaf Blight (Phytophthora) is concentrated near the Sinoron river line. Routine protective copper sprays and trunk phosphite injections are recommended before forecasted rainfall.</p>
-                </div>
+                  <p class="mb-2">The pie chart shows the distribution of leaf disease detections across the orchard canopy. The percentages represent the proportion of healthy leaves, leaves affected by leaf spot, and leaves affected by leaf blight.</p>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="panel-zonal" class="dashboard-panel is-expanded bg-white rounded-3xl shadow-card border border-slate-200/80 transition-all hover:border-emerald-700/40">
-          <div class="dashboard-panel-header px-6 py-4 flex items-center justify-between cursor-pointer border-b border-slate-100 select-none bg-gradient-to-r from-slate-50/50 to-white rounded-t-3xl" onclick="togglePanel('panel-zonal')">
-            <div class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center">
-                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <div class="flex items-center space-x-2">
-                  <h2 class="font-display font-bold text-base text-slate-900">Dashboard 3: Zone-by-Zone Disease Incidence</h2>
-                  <span class="hover-indicator text-[11px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">Hovering Preview</span>
-                </div>
-                <p class="text-xs text-slate-400">Comparison across Zone A (Upper Slope), B (Riverbed), C (Ridge), D (Nursery)</p>
-              </div>
-            </div>
-            <div class="flex items-center space-x-3">
-              <span class="text-xs font-semibold text-slate-400 hidden sm:inline">Click to Pin / Toggle</span>
-              <button class="panel-toggle-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center" aria-label="Toggle Panel">
-                <i data-lucide="chevron-up" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="dashboard-panel-content p-6 space-y-4">
-            <div class="h-64 sm:h-72 w-full">
-              <canvas id="zoneBarLineChart"></canvas>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
-              <div class="flex items-center space-x-4">
-                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#2d6a4f] mr-1.5"></span>Healthy</span>
-                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#d4a373] mr-1.5"></span>Leaf Spot</span>
-                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-[#bc4749] mr-1.5"></span>Leaf Blight</span>
-              </div>
-              <span class="text-slate-400 font-medium">Zone B (River Basin) exhibits highest humidity and fungal load</span>
             </div>
           </div>
         </div>
@@ -357,14 +262,12 @@
               </div>
               <div>
                 <div class="flex items-center space-x-2">
-                  <h2 class="font-display font-bold text-base text-slate-900">Recent Mobile Photo Uploads</h2>
-                  <span class="hover-indicator text-[11px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full">Hovering Preview</span>
+                  <h2 class="font-display font-bold text-base text-slate-900">Recent Scan Records</h2>
                 </div>
-                <p class="text-xs text-slate-400">Field mobile leaf photo uploads and edge inferences</p>
+                <p class="text-xs text-slate-400">Latest leaf image submissions and on-device disease detection results</p>
               </div>
             </div>
             <div class="flex items-center space-x-3">
-              <span class="text-xs font-semibold text-slate-400 hidden sm:inline">Click to Pin / Toggle</span>
               <button class="panel-toggle-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center" aria-label="Toggle Panel">
                 <i data-lucide="chevron-up" class="w-4 h-4"></i>
               </button>
@@ -381,7 +284,6 @@
                     <th class="py-3 px-4">Detected Class</th>
                     <th class="py-3 px-4">Confidence</th>
                     <th class="py-3 px-4">Timestamp</th>
-                    <th class="py-3 px-4 text-right">Inspection Action</th>
                   </tr>
                 </thead>
                 <tbody id="dashboardRecentScansBody" class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -389,9 +291,9 @@
               </table>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="text-slate-400">Displaying most recent inferences transmitted from edge nodes.</span>
+              <span class="text-slate-400">Showing the latest detection results received from mobile devices.</span>
               <a href="photo-repository.html" class="font-bold text-leafGreen hover:text-emerald-800 flex items-center space-x-1">
-                <span>Open Full Mobile Scan Monitor</span>
+                <span>View All Scan Records</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </a>
             </div>
@@ -400,80 +302,6 @@
 
       </section>
     </main>
-  </div>
-
-  <div id="bboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-4xl w-full overflow-hidden">
-      <div class="px-6 py-4 bg-[#0d2319] text-white flex items-center justify-between border-b border-emerald-900/60">
-        <div class="flex items-center space-x-3">
-          <div class="w-9 h-9 rounded-xl bg-leafGreen flex items-center justify-center text-leafMint">
-            <i data-lucide="scan" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white" id="modalScanIdTitle">YOLO26 Bounding Box Inspector</h3>
-            <p class="text-xs text-emerald-200/80" id="modalSubTitle">Barangay Sinoron Field Edge Scan</p>
-          </div>
-        </div>
-        <button id="closeBboxModal" class="p-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 hover:text-white transition-colors" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-8 flex flex-col items-center justify-center">
-          <div class="w-full relative rounded-2xl overflow-hidden shadow-inner border border-slate-800 bbox-canvas-container flex items-center justify-center p-2">
-            <canvas id="bboxCanvas" width="560" height="380" class="max-w-full h-auto rounded-xl shadow-lg"></canvas>
-            <div class="absolute top-4 left-4 bg-slate-950/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700/60 text-[11px] text-slate-300 font-mono flex items-center space-x-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span>YOLO26-CV • 640x640 Input</span>
-            </div>
-          </div>
-          <div class="mt-3 flex items-center justify-between w-full text-xs text-slate-500 px-1">
-            <div class="flex items-center space-x-3">
-              <button id="toggleBboxBtn" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors">Toggle Overlay BBox</button>
-              <button id="toggleVeinBtn" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors">Toggle Vein Contrast</button>
-            </div>
-            <span class="text-[11px] text-slate-400">Resolution: 560 × 380 px</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Diagnostic Classification</div>
-            <div id="modalDiagnosisBadge" class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold mb-3"></div>
-            <div class="space-y-2.5 text-xs text-slate-600">
-              <div class="flex justify-between py-1 border-b border-slate-200/60">
-                <span class="text-slate-400">Model Confidence:</span>
-                <span id="modalConfidence" class="font-bold text-slate-800">97.8%</span>
-              </div>
-              <div class="flex justify-between py-1 border-b border-slate-200/60">
-                <span class="text-slate-400">Farm Zone:</span>
-                <span id="modalZone" class="font-semibold text-slate-800">Zone B - River Basin</span>
-              </div>
-              <div class="flex justify-between py-1 border-b border-slate-200/60">
-                <span class="text-slate-400">BBox Coordinates:</span>
-                <span id="modalCoords" class="font-mono text-[11px] text-slate-700">[120, 95, 230, 180]</span>
-              </div>
-              <div class="flex justify-between py-1 border-b border-slate-200/60">
-                <span class="text-slate-400">Inference Speed:</span>
-                <span id="modalLatency" class="font-mono text-emerald-700 font-semibold">13.2 ms</span>
-              </div>
-              <div class="flex justify-between py-1 border-b border-slate-200/60">
-                <span class="text-slate-400">GPS Coordinates:</span>
-                <span class="font-mono text-[11px] text-slate-700">6.8124° N, 125.4021° E</span>
-              </div>
-            </div>
-            <div class="mt-4 p-3 rounded-xl bg-white border border-slate-200 text-xs">
-              <div class="font-bold text-slate-800 mb-1 flex items-center">
-                <i data-lucide="info" class="w-3.5 h-3.5 mr-1 text-leafGreen"></i> Agronomic Advisory
-              </div>
-              <p id="modalRemedyRecommendation" class="text-slate-600 leading-relaxed text-[11px]">Target tissue shows active pathogen lesion. Recommend immediate isolation of irrigation branch and application of copper formulation.</p>
-            </div>
-          </div>
-          <button id="closeBboxModalBottom" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors shadow">Dismiss Inspector</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
